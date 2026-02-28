@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "719754361256",
+    "project_id": "taleemi-marakiz-bf874",
+    "storage_bucket": "taleemi-marakiz-bf874.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:719754361256:android:7620fbc02635be205b459d",
+        "android_client_info": {
+          "package_name": "com.marakizmobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "719754361256-da92fb25710p3k176814p3na91to9abo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrV_ke7KH2ItRzWJFVaSJA1K7jtznfsig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "719754361256-da92fb25710p3k176814p3na91to9abo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

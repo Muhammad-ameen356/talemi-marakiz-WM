@@ -1,0 +1,20 @@
+Markiz Nigran
+
+
+Get All getAllTehsil:
+https://dev-marakiz.baitussalam.org/locations/locations/getAllTehsil/
+
+Get Madaris With Tehsil
+https://dev-marakiz.baitussalam.org/locations/locations/getMadarisWithTehsil
+
+List Exam Questions
+https://dev-marakiz.baitussalam.org/api/v2/user/list-exams-questions
+
+Notifications
+https://dev-marakiz.baitussalam.org/org/org/getlistnotification/11381
+
+List All Students
+https://dev-marakiz.baitussalam.org/api/v2/user/listAllStudents
+
+App release
+https://dev-marakiz.baitussalam.org/locations/locations/getAllTehsil/
