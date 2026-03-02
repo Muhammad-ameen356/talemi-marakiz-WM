@@ -51,18 +51,18 @@ const masterDataReducer = createSlice({
         } else {
           console.log("object3", );
           state.nigranVisitQuestions = data.listQuestion?.data;
-          // const madarisWithTehsilClone = JSON.parse(JSON.stringify(state.madarisWithTehsil));
-          // state.madarisWithTehsil = data.madarisWithTehsil.data.map((madarsaWithTehsil) => {
-          //   const index = madarisWithTehsilClone?.findIndex(
-          //     (madarsa) =>
-          //       madarsa.id === madarsaWithTehsil.id &&
-          //       madarsa.teacherId === madarsaWithTehsil.teacherId
-          //   );
-          //   return {
-          //     ...madarsaWithTehsil,
-          //     studentCount: madarisWithTehsilClone?.[index]?.studentCount || 0,
-          //   };
-          // });
+          const madarisWithTehsilClone = JSON.parse(JSON.stringify(state.madarisWithTehsil));
+          state.madarisWithTehsil = data.madarisWithTehsil.data.map((madarsaWithTehsil) => {
+            const index = madarisWithTehsilClone?.findIndex(
+              (madarsa) =>
+                madarsa.id === madarsaWithTehsil.id &&
+                madarsa.teacherId === madarsaWithTehsil.teacherId
+            );
+            return {
+              ...madarsaWithTehsil,
+              studentCount: madarisWithTehsilClone?.[index]?.studentCount || 0,
+            };
+          });
           if (!state.allTehsil?.length) {
             state.allTehsil = data?.allTehsil?.data;
 

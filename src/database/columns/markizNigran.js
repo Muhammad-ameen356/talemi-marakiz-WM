@@ -33,3 +33,19 @@ export const madarsa_with_tehsil_columns = [
   { name: "branch_users", type: "string", isOptional: true },
   { name: "students_count", type: "number", isOptional: true },
 ];
+
+export const all_tehsil_columns = [
+  { name: "server_id", type: "number", isIndexed: true },
+  { name: "location_mapping_id", type: "number", isOptional: true },
+  { name: "value", type: "string", isOptional: true },
+  { name: "value_eng", type: "string", isOptional: true },
+  { name: "created_by", type: "string", isOptional: true },
+  { name: "created_on", type: "string", isOptional: true },
+  { name: "last_updated_by", type: "string", isOptional: true },
+  { name: "last_updated_on", type: "string", isOptional: true },
+  { name: "status", type: "string", isOptional: true },
+  { name: "location_mapping_data_id", type: "number", isOptional: true },
+
+  // LOCAL FIELD
+  { name: "is_exam_downloaded", type: "boolean" },
+];

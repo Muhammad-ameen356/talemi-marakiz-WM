@@ -10,6 +10,8 @@ const MarakizListViewScreen = ({ navigation }) => {
     navigation.navigate(screen, params);
   };
 
+  // console.log(allTehsil[0]);
+
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <TableHeader headingArray={MADARIS_HEADING_ARR} py="2" />

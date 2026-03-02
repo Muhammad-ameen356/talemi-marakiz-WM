@@ -1,9 +1,10 @@
 // models/Madarsa.js
 import { Model } from "@nozbe/watermelondb";
 import { field } from "@nozbe/watermelondb/decorators";
+import TABLE_NAMES from "constants/tableName";
 
 export default class MadarsaWithTehsil extends Model {
-  static table = "madarsa_with_tehsil";
+  static table = TABLE_NAMES.MADARIS_WITH_TEHSIL;
 
   @field("server_id") serverId;
   @field("last_updated_on") lastUpdatedOn;

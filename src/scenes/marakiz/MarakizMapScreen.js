@@ -20,6 +20,8 @@ const MarakizMapScreen = ({ route }) => {
     ? madarisWithTehsil.filter((item) => item.tehsilId === route.params)
     : madaris;
 
+    console.log(route.params, "route.params");
+
   return (
     <View style={styles.container}>
       <MapView style={styles.map}>

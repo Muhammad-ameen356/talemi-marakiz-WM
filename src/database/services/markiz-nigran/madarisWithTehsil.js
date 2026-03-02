@@ -1,10 +1,11 @@
+import TABLE_NAMES from "constants/tableName";
 import database from "database";
 
-export async function syncMadarisWithTehsil(apiData) {
+export default async function syncMadarisWithTehsil(apiData) {
   try {
     if (!database) throw new Error("Database is undefined");
 
-    const collection = database.collections.get("madarsa_with_tehsil");
+    const collection = database.collections.get(TABLE_NAMES.MADARIS_WITH_TEHSIL);
 
     // `write` supports an async callback; we must await async fetches inside it.
     await database.write(async () => {
@@ -45,5 +46,17 @@ export async function syncMadarisWithTehsil(apiData) {
     console.log("Madarsas synced successfully!");
   } catch (error) {
     console.error("Sync Error:", error?.stack || error);
+  }
+}
+
+export async function getAllMadarisWithTehsilData() {
+  try {
+    const tehsilsCollection = database.collections.get(TABLE_NAMES.MADARIS_WITH_TEHSIL);
+    const madarisWithTehsil = await tehsilsCollection.query().fetch(); // <- fetch instead of observe
+    console.log("All Madaris With Tehsil:", madarisWithTehsil);
+    return madarisWithTehsil;
+  } catch (error) {
+    console.error("Error fetching madaris with tehsil:", error);
+    return [];
   }
 }

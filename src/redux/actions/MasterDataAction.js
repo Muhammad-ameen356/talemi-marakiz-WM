@@ -14,7 +14,8 @@ import {
   resetAbortControllerInstancesStates,
   handleProgress,
 } from "redux/reducers";
-import { syncMadarisWithTehsil } from "database/services/madarisWithTehsilMN";
+import syncAllTehsil from "database/services/markiz-nigran/allTehsil";
+import syncMadarisWithTehsil from "database/services/markiz-nigran/madarisWithTehsil";
 
 const { GET_LESSON_STATUS_BY_MADARSA_ID } = API_URLS.MASTER_DATA_TEACHER;
 
@@ -63,9 +64,12 @@ export const fetchMasterData = createAsyncThunk(
       const data = Object.fromEntries(fetchedData);
 
       const madarisWithTehsilData = data.madarisWithTehsil.data || [];
+      const allTehsil = data.allTehsil.data || [];
 
       // 🔥 SAVE TO DATABASE HERE
       await syncMadarisWithTehsil(madarisWithTehsilData);
+      await syncAllTehsil(allTehsil);
+
       return { data, userTypeId };
     } catch (error) {
       console.log(error?.stack, "error");
