@@ -28,14 +28,21 @@ const ExamListTehsil = ({ navigation }) => {
     },
   } = useSelector(({ user }) => user);
 
-  // //TODO: Issue here Need to learn serverid vs server_id
   const tehsilWithCounts = allTehsil.map((t) => ({
-    ...t.serialize,
+    id: t.serverId,
+    createdBy: t.createdBy,
+    createdOn: t.createdOn,
+    lastUpdatedBy: t.lastUpdatedBy,
+    lastUpdatedOn: t.lastUpdatedOn,
+    locationMappingDataId: t.locationMappingDataId,
+    locationMappingId: t.locationMappingId,
+    status: t.status,
+    value: t.value,
+    valueEng: t.valueEng,
+    isExamDownloaded: t.isExamDownloaded,
     madaris_count: madarisWithTehsil.filter((m) => m.tehsilId === t.serverId).length,
   }));
 
-  console.log(tehsilWithCounts, "tehsilWithCountstehsilWithCounts");
-  // console.log(reducerAllTehsil, "reducerAllTehsil");
 
   const dispatch = useDispatch();
 
@@ -44,9 +51,7 @@ const ExamListTehsil = ({ navigation }) => {
 
     const madarisIds =
       !_isEmpty(madarisWithTehsil) &&
-      madarisWithTehsil
-        .filter((obj) => obj.tehsilId === tehsilId)
-        .map((item) => console.log(item, "itemitem"));
+      madarisWithTehsil.filter((obj) => obj.tehsilId === tehsilId).map((item) => item.id);
 
     if (allTehsil[index].isExamDownloaded && callFrom === PRESS_BEHAVIOR.DEFAULT) {
       navigation.navigate("examListMadarsa", params);
@@ -130,12 +135,12 @@ const ExamListTehsil = ({ navigation }) => {
       <TableHeader headingArray={EXAM_TEHSIL_HEADING_ARR} py="2" />
       <FlatList
         data={tehsilWithCounts}
-        keyExtractor={(item) => item.serverId.toString()}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={({ item, index }) => (
           <TouchableOpacity
-            onLongPress={() => itemLongPressHandler({ tehsilId: item.serverId, item, index })}
+            onLongPress={() => itemLongPressHandler({ tehsilId: item.id, item, index })}
             onPress={() =>
-              itemPressHandler({ tehsilId: item.serverId, item, index }, PRESS_BEHAVIOR.DEFAULT)
+              itemPressHandler({ tehsilId: item.id, item, index }, PRESS_BEHAVIOR.DEFAULT)
             }
           >
             <View

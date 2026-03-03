@@ -1,5 +1,5 @@
 export const EXAM_TEHSIL_HEADING_ARR = ["number", "tehsil", "madaris_count", "download_data"];
-export const EXAM_TEHSIL_KEYS = ["serverId", "value", "madaris_count", "ICON"];
+export const EXAM_TEHSIL_KEYS = ["id", "value", "madaris_count", "ICON"];
 
 export const SCHOOL_HEADING_ARR = ["number", "date", "teacher"];
 
